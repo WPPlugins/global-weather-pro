@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "gwpro/sidebar-widget",
+	"version": "2.16.0",
+	"title": "Global Weather Pro Sidebar",
+	"category": "widgets",
+	"icon": "cloud",
+	"description": "Displays the compact weather sidebar widget: current conditions, forecast, and severe weather alerts in a narrow layout.",
+	"keywords": [
+		"weather widget",
+		"weather",
+		"forecast",
+		"weather alerts",
+		"sidebar",
+		"global weather pro"
+	],
+	"textdomain": "global-weather-pro",
+	"attributes": {
+		"location": {
+			"type": "string",
+			"default": ""
+		},
+		"themeMode": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"anchor": true,
+		"align": [
+			"left",
+			"center",
+			"right"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "gwpro-blocks",
+	"editorStyle": "gwpro-editor-preview"
+}

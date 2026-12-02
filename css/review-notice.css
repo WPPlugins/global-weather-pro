@@ -1,0 +1,302 @@
+/**
+ * Verse of the Day Widget - review notice
+ *
+ * A card in the style of the block editor. The left panel shows the widget's
+ * own Caribbean animation with John 3:16 set over it, the way the widget
+ * presents a verse on a site. Buttons follow the admin colour scheme through
+ * --wp-admin-theme-color. Selectors are scoped to the notice's id so core
+ * admin link and paragraph styles cannot override them.
+ */
+
+.notice.votd-review-notice {
+  --votd-rn-accent: var(--wp-admin-theme-color, #3858e9);
+  --votd-rn-accent-dark: var(--wp-admin-theme-color-darker-10, #2145e6);
+  --votd-rn-surface: #ffffff;
+  --votd-rn-text: #1e1e1e;
+  --votd-rn-muted: #50575e;
+  --votd-rn-border: rgba(0, 0, 0, 0.1);
+  --votd-rn-star: #f0b849;
+  --votd-rn-gold: #8a6116; /* burlywood family, 5.6:1 on white */
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(260px, 34%) 1fr;
+  align-items: stretch;
+  margin: 16px 20px 16px 2px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--votd-rn-surface);
+  color: var(--votd-rn-text);
+  border: 1px solid var(--votd-rn-border);
+  border-radius: 12px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 8px 24px -12px rgba(16, 24, 40, 0.18);
+  animation: votd-rn-enter 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ---------- Media panel: animation + verse ---------- */
+
+#votd-review-notice .votd-rn__media {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  min-height: 220px;
+  margin: 0;
+  padding: 24px 24px 22px;
+  color: #ffffff;
+  /* Scrim first, then the animation, then a sea-coloured fallback so the
+     panel still looks intentional if the image is missing. */
+  background:
+    linear-gradient(180deg, rgba(4, 22, 38, 0.05) 0%, rgba(4, 22, 38, 0.55) 45%, rgba(4, 22, 38, 0.85) 100%),
+    var(--votd-rn-anim, none) center / cover no-repeat,
+    linear-gradient(160deg, #19b5c9 0%, #0e7fa6 50%, #0b3f6b 100%);
+}
+
+#votd-review-notice .votd-rn__verse {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#votd-review-notice .votd-rn__verse p {
+  margin: 0;
+  padding: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.55;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+#votd-review-notice .votd-rn__verse p::before {
+  content: "\201C";
+}
+
+#votd-review-notice .votd-rn__verse p::after {
+  content: "\201D";
+}
+
+#votd-review-notice .votd-rn__ref {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffe2b8;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Copy ---------- */
+
+#votd-review-notice .votd-rn__content {
+  align-self: center;
+  padding: 22px 56px 22px 28px;
+}
+
+#votd-review-notice .votd-rn__eyebrow {
+  margin: 0 0 4px;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--votd-rn-gold);
+}
+
+#votd-review-notice .votd-rn__title {
+  margin: 0 0 6px;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--votd-rn-text);
+}
+
+#votd-review-notice .votd-rn__text {
+  margin: 0 0 16px;
+  padding: 0;
+  max-width: 62ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--votd-rn-muted);
+}
+
+/* ---------- Buttons ---------- */
+
+#votd-review-notice .votd-rn__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+#votd-review-notice .votd-rn__btn,
+#votd-review-notice .votd-rn__btn:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#votd-review-notice .votd-rn__btn:focus,
+#votd-review-notice .votd-rn__close:focus {
+  outline: none;
+}
+
+#votd-review-notice .votd-rn__btn:focus-visible,
+#votd-review-notice .votd-rn__close:focus-visible {
+  outline: 2px solid transparent; /* shows in Windows High Contrast mode */
+  box-shadow:
+    0 0 0 1px #ffffff,
+    0 0 0 3px var(--votd-rn-accent);
+}
+
+#votd-review-notice .votd-rn__btn--primary {
+  background: var(--votd-rn-accent);
+  color: #ffffff;
+}
+
+#votd-review-notice .votd-rn__btn--primary:hover,
+#votd-review-notice .votd-rn__btn--primary:active {
+  background: var(--votd-rn-accent-dark);
+  color: #ffffff;
+}
+
+#votd-review-notice .votd-rn__btn--secondary {
+  background: transparent;
+  color: var(--votd-rn-accent);
+  box-shadow: inset 0 0 0 1px var(--votd-rn-accent);
+}
+
+#votd-review-notice .votd-rn__btn--secondary:hover {
+  background: rgba(56, 88, 233, 0.06);
+  color: var(--votd-rn-accent-dark);
+  box-shadow: inset 0 0 0 1px var(--votd-rn-accent-dark);
+}
+
+#votd-review-notice .votd-rn__btn--tertiary {
+  padding: 0 8px;
+  background: transparent;
+  color: var(--votd-rn-muted);
+}
+
+#votd-review-notice .votd-rn__btn--tertiary:hover {
+  color: var(--votd-rn-text);
+  text-decoration: underline;
+}
+
+#votd-review-notice .votd-rn__stars {
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: var(--votd-rn-star);
+  text-shadow: 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Close ---------- */
+
+#votd-review-notice .votd-rn__close,
+#votd-review-notice .votd-rn__close:visited {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  color: var(--votd-rn-muted);
+  text-decoration: none;
+}
+
+#votd-review-notice .votd-rn__close:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--votd-rn-text);
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes votd-rn-enter {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes votd-rn-leave {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+.notice.votd-review-notice.is-leaving {
+  animation: votd-rn-leave 0.25s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice.votd-review-notice,
+  .notice.votd-review-notice.is-leaving,
+  #votd-review-notice .votd-rn__btn {
+    animation: none;
+    transition: none;
+  }
+
+  /* Swap the looping animation for a still Caribbean scene. */
+  #votd-review-notice .votd-rn__media {
+    background:
+      linear-gradient(180deg, rgba(4, 22, 38, 0.05) 0%, rgba(4, 22, 38, 0.55) 45%, rgba(4, 22, 38, 0.85) 100%),
+      var(--votd-rn-still, none) center / cover no-repeat,
+      linear-gradient(160deg, #19b5c9 0%, #0e7fa6 50%, #0b3f6b 100%);
+  }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 782px) {
+  .notice.votd-review-notice {
+    grid-template-columns: 1fr;
+    margin-right: 10px;
+  }
+
+  #votd-review-notice .votd-rn__media {
+    min-height: 200px;
+    padding: 20px 56px 18px 18px;
+  }
+
+  #votd-review-notice .votd-rn__content {
+    padding: 16px 16px 20px;
+  }
+
+  #votd-review-notice .votd-rn__close,
+  #votd-review-notice .votd-rn__close:visited {
+    color: #ffffff;
+    background: rgba(4, 22, 38, 0.45);
+  }
+
+  #votd-review-notice .votd-rn__close:hover {
+    background: rgba(4, 22, 38, 0.7);
+    color: #ffffff;
+  }
+
+  #votd-review-notice .votd-rn__btn--primary,
+  #votd-review-notice .votd-rn__btn--secondary {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+/* ---------- Forced colors (Windows High Contrast) ---------- */
+
+@media (forced-colors: active) {
+  #votd-review-notice .votd-rn__btn,
+  #votd-review-notice .votd-rn__close {
+    border: 1px solid ButtonText;
+  }
+}

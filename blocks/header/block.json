@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "gwpro/header-widget",
+	"version": "2.16.0",
+	"title": "Global Weather Pro Header",
+	"category": "widgets",
+	"icon": "cloud",
+	"description": "Displays the comprehensive weather header: current conditions with AI-generated animations, hourly and 7-day forecasts, air quality, and severe weather alerts.",
+	"keywords": [
+		"weather widget",
+		"weather",
+		"forecast",
+		"weather alerts",
+		"header",
+		"global weather pro"
+	],
+	"textdomain": "global-weather-pro",
+	"attributes": {
+		"location": {
+			"type": "string",
+			"default": ""
+		},
+		"themeMode": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "gwpro-blocks",
+	"editorStyle": "gwpro-editor-preview"
+}
